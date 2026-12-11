@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي المدن الخمس | أنشدني Ask Me</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            royal: '#1642B8',
+            navy: '#0B1F54',
+            skyAccent: '#2B64F0',
+            iceBlue: '#EEF3FF',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* الخطوط والأساسيات العامة للتطبيق */
+    :root {
+      --royal: #1642B8;
+      --navy: #0B1F54;
+      --white: #FFFFFF;
+      --soft-bg: #F3F6FD;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--soft-bg);
+      color: var(--navy);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* زخرفة هندسية سعودية ناعمة باللونين الأزرق والأبيض */
+    .saudi-geo-pattern {
+      background-color: #0B1F54;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(22, 66, 184, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(43, 100, 240, 0.35) 0%, transparent 45%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(255, 255, 255, 0.04) 25%, #0B1F54 25%);
+      background-position: 0 0, 0 0, 18px 0, 18px 0, 0 0, 18px 0;
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 36px 36px, 36px 36px;
+    }
+
+    .subtle-grid {
+      background-image:
+        linear-gradient(to right, rgba(22, 66, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 66, 184, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* حركة دوران سلسة للعجلة */
+    .wheel-rotator {
+      transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1);
+      will-change: transform;
+    }
+
+    /* حركة نبض هادئة للمؤشر */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .pointer-float {
+      animation: gentleFloat 2.2s ease-in-out infinite;
+    }
+
+    /* ظهور ناعم للبطاقات */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.35s ease-out both;
+    }
+
+    /* أزرار التحدي بلمسة تفاعلية واضحة */
+    .choice-btn {
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(22, 66, 184, 0.22);
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    /* شريط تمرير ناعم للوحة المتصدرين */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(22, 66, 184, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="subtle-grid flex flex-col min-h-screen">
+
+  <!-- الهيدر العلوي النظيف بهوية مشروع أنشدني | Ask Me (الأزرق الملكي والأبيض) -->
+  <header class="saudi-geo-pattern text-white shadow-lg border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <!-- شعار المشروع والعنوان -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white text-royal flex items-center justify-center shadow-md shrink-0 border border-blue-100">
+            <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 6C15.716 6 9 12.716 9 21C9 31.5 24 42 24 42C24 42 39 31.5 39 21C39 12.716 32.284 6 24 6Z" stroke="#1642B8" stroke-width="3" fill="#EEF3FF" />
+              <path d="M24 14C20.686 14 18 16.686 18 20H21C21 18.343 22.343 17 24 17C25.657 17 27 18.343 27 20C27 22.5 22.5 23 22.5 27.5H25.5C25.5 24.5 30 24 30 20C30 16.686 27.314 14 24 14Z" fill="#1642B8" />
+              <circle cx="24" cy="31" r="1.8" fill="#1642B8" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xl sm:text-2xl font-black tracking-tight">تحدي المدن الخمس</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">
+                أنشدني | Ask Me
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-blue-100 mt-0.5">
+              لعبة تفاعلية لركن المشروع — جدة، مكة المكرمة، المدينة المنورة، الرياض، وأبها
+            </p>
+          </div>
+        </div>
+
+        <!-- أدوات سريعة: المؤقت الاختياري، الصوت، وإعادة الجولة -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="timerToggleBtn"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 transition cursor-pointer"
+            title="تفعيل أو إيقاف مؤقت 20 ثانية للسؤال"
+          >
+            <span id="timerDot" class="w-2.5 h-2.5 rounded-full bg-blue-300"></span>
+            <span>مؤقت الركن:</span>
+            <span id="timerModeLabel">متوقف</span>
+          </button>
+
+          <button
+            id="soundToggleBtn"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 transition cursor-pointer"
+            aria-label="تشغيل أو كتم الصوت"
+          >
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">الصوت مفعل</span>
+          </button>
+
+          <button
+            id="restartSessionBtn"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy hover:bg-blue-50 shadow-sm transition cursor-pointer"
+          >
+            <span>↻</span>
+            <span>جولة جديدة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط الحالة الفوري (النقاط، السلسلة، التقدم، الشارات المفتوحة) -->
+      <div class="mt-4 pt-3.5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
+        <div class="bg-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between border border-white/10">
+          <div>
+            <span class="block text-[11px] text-blue-200">مجموع النقاط</span>
+            <span id="scoreValue" class="text-lg sm:text-xl font-black text-white">0</span>
+          </div>
+          <span class="text-xl" aria-hidden="true">⭐</span>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between border border-white/10">
+          <div>
+            <span class="block text-[11px] text-blue-200">سلسلة الإجابات</span>
+            <span id="streakValue" class="text-lg sm:text-xl font-black text-white">0</span>
+          </div>
+          <span class="text-xl" aria-hidden="true">🔥</span>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between border border-white/10">
+          <div>
+            <span class="block text-[11px] text-blue-200">تقدم الجولة</span>
+            <span id="roundProgressValue" class="text-lg sm:text-xl font-black text-white">0 / 6</span>
+          </div>
+          <span class="text-xl" aria-hidden="true">🎯</span>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between border border-white/10">
+          <div>
+            <span class="block text-[11px] text-blue-200">أوسمة المدن</span>
+            <span id="badgesCountValue" class="text-lg sm:text-xl font-black text-white">0 / 5</span>
+          </div>
+          <span class="text-xl" aria-hidden="true">🏅</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي للعبة -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- تنبيه داخلي ناعم عند الحاجة (بديل آمن عن أي نافذة منبثقة) -->
+    <div id="statusBanner" class="hidden mb-4 px-4 py-3 rounded-2xl bg-royal text-white text-sm font-semibold shadow flex items-center justify-between">
+      <span id="statusBannerText"></span>
+      <button id="dismissBannerBtn" type="button" class="text-white/80 hover:text-white text-xs px-2 py-1 cursor-pointer">إغلاق ✕</button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- العمود الأيمن: عجلة المدن الخمس واختيار المدينة مباشرة -->
+      <section class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-blue-100 animate-card">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-navy">عجلة المدن الخمس</h2>
+            <p class="text-xs sm:text-sm text-slate-600">لف العجلة أو اختر مدينتك مباشرة لبدء التحدي</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-iceBlue text-royal text-xs font-extrabold border border-blue-200">
+            5 مدن + سريع
+          </span>
+        </div>
+
+        <!-- فلتر نوع التحدي لزوار الركن -->
+        <div class="mb-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold text-navy">نوع التحدي:</span>
+            <span id="activeFilterHint" class="text-[11px] text-royal font-bold">+45 سؤالاً وتحدياً</span>
+          </div>
+          <div id="questionTypeFilterBar" class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-type="all" class="type-filter-btn px-2 py-1.5 rounded-xl text-xs font-extrabold bg-royal text-white border border-royal transition cursor-pointer">
+              الكل
+            </button>
+            <button type="button" data-type="mcq" class="type-filter-btn px-2 py-1.5 rounded-xl text-xs font-extrabold bg-iceBlue text-navy border border-blue-200 hover:bg-blue-100 transition cursor-pointer">
+              اختياري
+            </button>
+            <button type="button" data-type="tf" class="type-filter-btn px-2 py-1.5 rounded-xl text-xs font-extrabold bg-iceBlue text-navy border border-blue-200 hover:bg-blue-100 transition cursor-pointer">
+              صح وخطأ
+            </button>
+            <button type="button" data-type="challenge" class="type-filter-btn px-2 py-1.5 rounded-xl text-xs font-extrabold bg-iceBlue text-navy border border-blue-200 hover:bg-blue-100 transition cursor-pointer">
+              تحديات
+            </button>
+          </div>
+        </div>
+
+        <!-- حاوية العجلة الدوارة -->
+        <div class="relative flex flex-col items-center justify-center my-4">
+          <!-- مؤشر العجلة العلوي -->
+          <div class="pointer-float z-20 -mb-3">
+            <div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-navy drop-shadow-md"></div>
+          </div>
+
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-br from-royal via-skyAccent to-navy shadow-xl">
+            <div id="wheelRotator" class="wheel-rotator w-full h-full rounded-full overflow-hidden relative border-4 border-white">
+              <svg id="wheelSvg" viewBox="0 0 300 300" class="w-full h-full">
+                <!-- تُرسم القطاعات ديناميكياً بواسطة JavaScript -->
+              </svg>
+            </div>
+
+            <!-- مركز العجلة -->
+            <button
+              id="centerSpinBtn"
+              type="button"
+              class="z-10 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white text-navy font-black text-xs sm:text-sm shadow-lg border-4 border-royal hover:scale-105 active:scale-95 transition flex flex-col items-center justify-center cursor-pointer"
+              aria-label="لف العجلة"
+            >
+              <span>لف</span>
+              <span class="text-[11px] text-royal">العجلة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة نتيجة العجلة السريعة وزر فتح سؤال المدينة مباشرة -->
+        <div id="spinOutcomeBox" class="mb-3.5 p-3 rounded-2xl bg-iceBlue border border-blue-200 flex items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm">
+            <span class="text-slate-600 font-semibold">الوجهة الحالية: </span>
+            <strong id="spinOutcomeCityLabel" class="text-navy font-black">لم تُلف العجلة بعد</strong>
+          </div>
+          <button
+            id="openCityQuestionNowBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-royal hover:bg-navy text-white text-xs font-extrabold shadow-sm transition shrink-0 cursor-pointer"
+          >
+            ابدأ سؤال المدينة الآن ←
+          </button>
+        </div>
+
+        <!-- زر لف العجلة الرئيسي -->
+        <button
+          id="spinWheelBtn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-2xl bg-royal hover:bg-navy text-white font-extrabold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>🎡</span>
+          <span>لف عجلة المدن الآن</span>
+        </button>
+
+        <!-- اختيار مدينة محددة مباشرة لزوار الركن -->
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-extrabold text-navy">أو اختر مدينة مباشرة:</span>
+            <span class="text-[11px] text-slate-500">تجربة فورية لأي وجهة</span>
+          </div>
+          <div id="cityQuickButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <!-- تُنشأ الأزرار ديناميكياً -->
+          </div>
+        </div>
+
+        <!-- شريط أوسمة المدن الخمس -->
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-extrabold text-navy">أوسمة المدن المفتوحة</span>
+            <span class="text-[11px] text-royal font-bold">اجمعها جميعاً!</span>
+          </div>
+          <div id="badgesShelf" class="flex flex-wrap gap-2">
+            <!-- تُعرض الشارات ديناميكياً -->
+          </div>
+        </div>
+      </section>
+
+      <!-- العمود الأيسر: بطاقة السؤال والتحدي التفاعلي -->
+      <section class="lg:col-span-7 space-y-6">
+
+        <!-- شاشة الترحيب / التحدي النشط -->
+        <div id="gamePlayCard" class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-blue-100 min-h-[430px] flex flex-col justify-between animate-card">
+          <!-- حالة البداية قبل اختيار أو لف العجلة -->
+        <div id="idleStateView" class="my-auto text-center py-6 px-2">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-iceBlue text-royal text-xs sm:text-sm font-extrabold mb-4 border border-blue-200">
+            <span>✨</span>
+            <span>أهلاً بك يا <span id="welcomePlayerGreeting" class="underline decoration-royal/40">صديق أنشدني</span> في ركن «أنشدني | Ask Me»</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black text-navy leading-snug mb-3">
+            اختبر معرفتك بالمدن السعودية الخمس
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed mb-5">
+            جدة، مكة المكرمة، المدينة المنورة، الرياض، وأبها — أجب على الأسئلة والتحديات الثقافية والمعمارية والسياحية، واطلب تلميح <strong>«تحدي سطر واحد»</strong> عند الحاجة لجمع أعلى النقاط وفتح أوسمة المدن.
+          </p>
+
+          <!-- بطاقة إدخال اسم اللاعب وحفظه بشكل واضح وأنيق -->
+          <div class="max-w-xl mx-auto mb-6 p-4 rounded-2xl bg-iceBlue/75 border border-blue-200 text-right">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label for="playerNameInput" class="text-xs sm:text-sm font-extrabold text-navy">
+                اسم اللاعب / الزائر (يُحفظ تلقائياً وبلوحة المتصدرين):
+              </label>
+              <span id="savedNameBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-royal border border-blue-200">
+                غير محفوظ
+              </span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="playerNameInput"
+                type="text"
+                maxlength="32"
+                placeholder="اكتب اسمك هنا (مثال: رهف، طارق، ضيف الركن...)"
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border-2 border-blue-200 focus:border-royal focus:outline-none text-sm font-bold text-navy placeholder:text-slate-400"
+              />
+              <button
+                id="savePlayerNameBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-royal hover:bg-navy text-white font-extrabold text-xs sm:text-sm shadow-sm transition shrink-0 cursor-pointer"
+              >
+                حفظ الاسم ✓
+              </button>
+              <button
+                id="clearSavedNameBtn"
+                type="button"
+                class="px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 font-bold text-xs border border-slate-200 transition shrink-0 cursor-pointer"
+                title="مسح الاسم المحفوظ"
+              >
+                مسح
+              </button>
+            </div>
+            <div id="savedPlayersQuickList" class="mt-2.5 flex flex-wrap items-center gap-1.5 hidden">
+              <!-- تُعرض الأسماء المحفوظة سابقاً لاختيارها بنقرة واحدة -->
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-right max-w-2xl mx-auto mb-7">
+              <div class="p-3.5 rounded-2xl bg-iceBlue/70 border border-blue-100">
+                <div class="text-base font-extrabold text-royal mb-1">1. لف أو اختر</div>
+                <p class="text-xs text-slate-600">حدد مدينتك عبر العجلة أو اختر أي مدينة من القائمة.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-iceBlue/70 border border-blue-100">
+                <div class="text-base font-extrabold text-royal mb-1">2. تلميح سطر واحد</div>
+                <p class="text-xs text-slate-600">تلميح ذكي مختصر من «أنشدني» مقابل (-25 نقطة).</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-iceBlue/70 border border-blue-100">
+                <div class="text-base font-extrabold text-royal mb-1">3. أوسمة المدن</div>
+                <p class="text-xs text-slate-600">أجب بإتقان لتحصل على وسام كل مدينة في الجولة.</p>
+              </div>
+            </div>
+
+            <button
+              id="startQuickSpinBtn"
+              type="button"
+              class="px-7 py-3.5 rounded-2xl bg-royal hover:bg-navy text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer"
+            >
+              ابدأ التحدي الآن 🎡
+            </button>
+          </div>
+
+          <!-- حالة السؤال النشط -->
+          <div id="questionStateView" class="hidden flex-1 flex flex-col justify-between">
+            <div>
+              <!-- ترويسة السؤال: المدينة، النوع، النقاط، والمؤقت -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="qCityBadge" class="px-3.5 py-1 rounded-full bg-royal text-white text-xs sm:text-sm font-extrabold">
+                    المدينة
+                  </span>
+                  <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-iceBlue text-navy text-xs font-bold border border-blue-200">
+                    التصنيف
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <div id="timerBox" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-white text-xs sm:text-sm font-extrabold">
+                    <span>⏱️</span>
+                    <span id="timerSeconds">20</span>ث
+                  </div>
+                  <span id="qPointsPill" class="px-3 py-1 rounded-full bg-slate-100 text-navy text-xs font-extrabold">
+                    +100 نقطة
+                  </span>
+                </div>
+              </div>
+
+              <!-- نص السؤال -->
+              <div class="mt-5">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                  <h3 id="questionText" class="text-lg sm:text-xl font-extrabold text-navy leading-relaxed flex-1">
+                    نص السؤال
+                  </h3>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      id="swapQuestionBtn"
+                      type="button"
+                      class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-100 text-navy font-extrabold text-xs border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
+                      title="تبديل السؤال بسؤال آخر من نفس المدينة والنوع"
+                    >
+                      <span>🔀</span>
+                      <span>سؤال جديد</span>
+                    </button>
+                    <button
+                      id="oneLineClueBtn"
+                      type="button"
+                      class="px-3.5 py-2 rounded-xl bg-iceBlue hover:bg-blue-100 text-royal font-extrabold text-xs border border-blue-200 transition flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span>💡</span>
+                      <span>تلميح سطر واحد (-25)</span>
+                    </button>
+                  </div>
+                </div>
+                <p id="clueStatusLabel" class="text-[11px] text-slate-500 mb-2">تلميح مختصر من دليل أنشدني</p>
+                <div id="clueBox" class="hidden p-3 rounded-2xl bg-iceBlue border border-blue-200 text-xs sm:text-sm font-bold text-navy"></div>
+              </div>
+
+              <!-- الخيارات الأربعة أو بطاقات صح وخطأ -->
+              <div id="optionsContainer" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- تُنشأ الخيارات ديناميكياً -->
+              </div>
+
+              <!-- حاوية التحديات التفاعلية المباشرة (ترتيب المسار / اكتشاف الدخيل / لغز وموقف) -->
+              <div id="interactiveChallengeBox" class="hidden mt-5 p-4 rounded-2xl bg-iceBlue/70 border border-blue-200 space-y-4">
+                <p id="challengeInstruction" class="text-xs sm:text-sm font-extrabold text-navy"></p>
+                <div id="challengeItemsArea" class="space-y-2.5">
+                  <!-- تُبنى عناصر التحدي التفاعلي ديناميكياً -->
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <button
+                    id="resetChallengeBtn"
+                    type="button"
+                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200 transition cursor-pointer"
+                  >
+                    إعادة ترتيب / اختيار
+                  </button>
+                  <button
+                    id="submitChallengeBtn"
+                    type="button"
+                    class="px-5 py-2.5 rounded-xl bg-royal hover:bg-navy text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer"
+                  >
+                    اعتمد إجابة التحدي ✓
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- التغذية الراجعة الفورية والشرح الثقافي وزر التالي -->
+            <div id="feedbackArea" class="hidden mt-6 pt-4 border-t border-slate-100">
+              <div id="feedbackCard" class="p-4 rounded-2xl border mb-4">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span id="feedbackTitle" class="text-sm sm:text-base font-black"></span>
+                  <span id="feedbackDelta" class="text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full"></span>
+                </div>
+                <p id="feedbackExplanation" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-slate-500">جاهز للتحدي التالي؟</span>
+                <button
+                  id="nextQuestionBtn"
+                  type="button"
+                  class="px-6 py-3 rounded-2xl bg-royal hover:bg-navy text-white font-extrabold text-sm shadow transition cursor-pointer"
+                >
+                  <span id="nextBtnText">لف العجلة للسؤال التالي ←</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- شاشة ملخص نهاية الجولة -->
+          <div id="summaryStateView" class="hidden my-auto py-4">
+            <div class="text-center mb-6">
+              <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-iceBlue text-royal text-2xl font-black mb-3 border border-blue-200">
+                🏆
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black text-navy">أحسنت يا <span id="summaryPlayerName" class="text-royal">صديق أنشدني</span>!</h2>
+              <p class="text-sm text-slate-600 mt-1">هذا ملخص أدائك في جولة تحدي المدن الخمس</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6">
+              <div class="p-4 rounded-2xl bg-iceBlue text-center border border-blue-100">
+                <span class="block text-xs text-slate-600 mb-1">النقاط النهائية</span>
+                <span id="summaryScore" class="text-xl sm:text-2xl font-black text-royal">0</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-iceBlue text-center border border-blue-100">
+                <span class="block text-xs text-slate-600 mb-1">نسبة الدقة</span>
+                <span id="summaryAccuracy" class="text-xl sm:text-2xl font-black text-navy">0%</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-iceBlue text-center border border-blue-100">
+                <span class="block text-xs text-slate-600 mb-1">أوسمة المدن</span>
+                <span id="summaryBadges" class="text-xl sm:text-2xl font-black text-royal">0/5</span>
+              </div>
+            </div>
+
+            <div class="mb-6">
+            <h3 class="text-xs font-extrabold text-navy mb-2.5">الأوسمة التي حصلت عليها في هذه الجولة:</h3>
+            <div id="summaryBadgesList" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="saveResultNowBtn"
+              type="button"
+              class="px-5 py-3.5 rounded-2xl bg-iceBlue hover:bg-blue-100 text-navy font-extrabold text-sm border border-blue-200 transition cursor-pointer"
+            >
+              حفظ النتيجة باسمي 💾
+            </button>
+            <button
+              id="playAgainBtn"
+              type="button"
+              class="px-6 py-3.5 rounded-2xl bg-royal hover:bg-navy text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer"
+            >
+              العب جولة جديدة ↻
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- لوحة متصدري الركن (جلسة الجهاز المحلية) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-blue-100 animate-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-navy">لوحة متصدري الركن</h3>
+            <p class="text-xs text-slate-500">الأسماء والنتائج المحفوظة على هذا الجهاز مع إمكانية التصدير</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="exportJsonBtn"
+              type="button"
+              class="text-[11px] font-extrabold text-royal hover:bg-iceBlue px-2.5 py-1 rounded-lg border border-blue-200 transition cursor-pointer"
+              title="تحميل النتائج بصيغة JSON"
+            >
+              JSON
+            </button>
+            <button
+              id="exportCsvBtn"
+              type="button"
+              class="text-[11px] font-extrabold text-royal hover:bg-iceBlue px-2.5 py-1 rounded-lg border border-blue-200 transition cursor-pointer"
+              title="تحميل النتائج بصيغة CSV"
+            >
+              CSV
+            </button>
+            <button
+              id="clearLeaderboardBtn"
+              type="button"
+              class="text-xs font-bold text-slate-500 hover:text-royal px-2.5 py-1 rounded-lg hover:bg-iceBlue transition cursor-pointer"
+            >
+              تصفير السجل
+            </button>
+          </div>
+        </div>
+        <div id="leaderboardList" class="space-y-2 max-h-52 overflow-y-auto">
+          <!-- تُعرض النتائج ديناميكياً -->
+        </div>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<!-- التذييل الرسمي للمشروع وفريق العمل -->
+<footer class="bg-navy text-white border-t border-white/15 mt-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 text-center space-y-1.5">
+    <p class="text-sm font-extrabold tracking-wide text-white">
+      أنشدني | Ask Me — الكلية التقنية الرقمية للبنات - جدة • الفصل التدريبي الأول 1448هـ / 2026م
+    </p>
+    <p class="text-xs text-blue-100/90 leading-relaxed">
+      إعداد المتدربات: ريهام الزهراني، ساره الحرازي، ميان الشيخ، راما الفقيه، حنين دغريري، ولاء العامري
+    </p>
+    <p class="text-xs text-blue-200/85">
+      إشراف: أ. جميلة المسرحي
+    </p>
+  </div>
+</footer>
+
+<script>
+  /* =========================================================================
+     1. بيانات المدن الخمس وبنك الأسئلة والتحديات الموسّع (+45 عنصر متنوع)
+        الأنواع المدعومة:
+        - 'mcq': اختيار من متعدد (4 خيارات: أ، ب، ج، د) مع تنويع موقع الإجابة الصحيحة
+        - 'tf': صح وخطأ بلمسة خفيفة وممتعة
+        - 'challenge': تحديات تفاعلية داخل اللعبة ('order' ترتيب خطوات/محطات، 'pick_mismatches' اختيار الدخلاء/الصحيح)
+     ========================================================================= */
+    const CITIES = [
+      {
+        id: 'jeddah',
+        name: 'جدة',
+        subtitle: 'عروس البحر الأحمر',
+        color: '#1642B8',
+        textColor: '#FFFFFF',
+        badgeIcon: '🌊',
+      },
+      {
+        id: 'makkah',
+        name: 'مكة المكرمة',
+        subtitle: 'أم القرى',
+        color: '#0B1F54',
+        textColor: '#FFFFFF',
+        badgeIcon: '🕌',
+      },
+      {
+        id: 'madinah',
+        name: 'المدينة المنورة',
+        subtitle: 'طيبة الطيبة',
+        color: '#2558DC',
+        textColor: '#FFFFFF',
+        badgeIcon: '🌴',
+      },
+      {
+        id: 'riyadh',
+        name: 'الرياض',
+        subtitle: 'قلب المملكة',
+        color: '#10318A',
+        textColor: '#FFFFFF',
+        badgeIcon: '🏙️',
+      },
+      {
+        id: 'abha',
+        name: 'أبها',
+        subtitle: 'عروس الجنوب والضباب',
+        color: '#346CF5',
+        textColor: '#FFFFFF',
+        badgeIcon: '⛰️',
+      },
+      {
+        id: 'quick',
+        name: 'تحدي سريع',
+        subtitle: 'مفاجأة من أنشدني',
+        color: '#08173E',
+        textColor: '#FFFFFF',
+        badgeIcon: '⚡',
+      },
+    ];
+
+    const QUESTION_BANK = {
+      /* ---------------- جدة (8 أسئلة وتحديات متنوعة) ---------------- */
+      jeddah: [
+        {
+          type: 'mcq',
+          category: 'اختياري • عمارة وتراث',
+          points: 100,
+          question: 'لو قررت تفتح شباك في بيت قديم بجدة التاريخية عشان يدخل هواء البحر بدون ما ينكشف البيت، وش تختار؟',
+          options: ['الأسقف الجليدية', 'الرواشين الخشبية المزخرفة', 'الأبراج الطينية الصحراوية', 'النوافذ الزجاجية العازلة للصوت فقط'],
+          answerIndex: 1,
+          clue: 'تحفة خشبية حجازية معروفة بمرور النسيم والخصوصية؛ ولا، ما هي جليد أكيد!',
+          baitJokes: {
+            0: 'أسقف جليدية في جدة؟ أظنك كنت تفكر في آيس كريم من الحر!',
+            2: 'الأبراج الطينية أقرب لنجد منها للبحر الأحمر.',
+          },
+          explanation: 'الرواشين الحجازية في جدة التاريخية تجمع بين الجمال والتهوية البحرية والخصوصية.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • ثقافة ولهجة',
+          points: 100,
+          question: 'في لهجة أهل جدة، إذا قال لك أحد «سمّ طال عمرك» أو «أبشر»، فهو غالباً يرفض طلبك بأدب؟',
+          correctBool: false,
+          clue: 'فكر في حفاوة الاستقبال الحجازية قبل ما تظلم أحد!',
+          explanation: 'خطأ! «سمّ» و«أبشر» من أجمل عبارات الترحيب والاستجابة الفورية والكرم في جدة.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • مواقف رحالة',
+          points: 110,
+          question: 'معك ضيف جاي جدة لأول مرة ويسأل عن مكان يجمع إطلالة البحر والممشى والفنون المفتوحة، وين ترشحه؟',
+          options: ['وسط صحراء الربع الخالي', 'ممشى سوق الخضار فقط', 'واجهة جدة البحرية وممشى الفن', 'قمة جبل السودة'],
+          answerIndex: 2,
+          clue: 'على ساحل البحر الأحمر وفيها أعمال فنية ومساحات للمشي.',
+          baitJokes: {
+            0: 'تبي تودي ضيفك الربع الخالي وتقول له شوف البحر؟ مغامرة جريئة شوي!',
+          },
+          explanation: 'واجهة جدة البحرية تجمع بين الإطلالة الساحلية والمجسمات الفنية والمرافق المفتوحة للزوار.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • هوية ومعالم',
+          points: 100,
+          question: 'تُلقب جدة بـ «عروس البحر الأحمر» وتقع على ساحله الغربي؟',
+          correctBool: true,
+          clue: 'اللقب أشهر من نار على علم، والبحر يشهد.',
+          explanation: 'صح! تقع جدة على ساحل البحر الأحمر وتُعرف بـ «عروس البحر الأحمر» وبوابة الحرمين.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'order',
+          category: 'تحدي ترتيب • خطة يوم في جدة',
+          points: 130,
+          question: 'رتب جولة مقترحة منطقية لزائر جدة من الصباح حتى المساء:',
+          instruction: 'اضغط على البطاقات بالترتيب الصحيح من (1) أولاً إلى (3) أخيراً:',
+          items: [
+            'تمشية عصر ومساء على الواجهة البحرية مع نسيم البحر',
+            'جولة صباحية بين أزقة جدة التاريخية والرواشين',
+            'عشاء خفيف وتقييم تجربة اليوم في منصة أنشدني',
+          ],
+          correctOrder: [1, 0, 2],
+          clue: 'الجولة التراثية الصباحية تناسب هدوء الصباح، والبحر يبرد وقت العصر والمساء.',
+          explanation: 'البدء بالمنطقة التاريخية صباحاً، ثم الواجهة البحرية مساءً، وختام اليوم بتوثيق التجربة يرتب الرحلة بذكاء.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • مأكولات وتراث',
+          points: 110,
+          question: 'أي من هذه الأطباق يرتبط بقوة بالمطبخ الشعبي الحجازي في جدة؟',
+          options: ['الرز والسمك البحري والمطبق والمنتو', 'السوشي الياباني التقليدي', 'الباستا الإيطالية بالكمأة', 'التاكو المكسيكي الحار'],
+          answerIndex: 0,
+          clue: 'نكهات حجازية أصيلة حاضرة بقوة على المائدة.',
+          explanation: 'يشتهر المطبخ الحجازي بتنوع أطباقه مثل المطبق والمنتو والرز والسمك وغيرها من النكهات المميزة.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'pick_mismatches',
+          category: 'تحدي اصطياد الدخيل • وجهات جدة',
+          points: 130,
+          question: 'اختر الخيارين اللذين يرتبطان فعلاً بجدة ومعالمها:',
+          instruction: 'حدد (2) من الخيارات التالية ثم اضغط «اعتمد إجابة التحدي»:',
+          requiredCount: 2,
+          items: [
+            'جدة التاريخية (البلد)',
+            'قصر المصمك بالرياض',
+            'نافورة الملك فهد على البحر الأحمر',
+            'قرية ذي عين التراثية',
+          ],
+          correctIndices: [0, 2],
+          clue: 'واحد في وسط الرياض وواحد قرية تراثية جنوبية؛ ركز على معالم جدة!',
+          explanation: 'جدة التاريخية ونافورة الملك فهد من أبرز معالم جدة المعروفة للزوار.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • مناخ جدة',
+          points: 100,
+          question: 'جدة مدينة ساحلية، ومع ذلك تشتهر بوجود منتجعات تزلج على الجليد الطبيعي في الهواء الطلق طوال العام؟',
+          correctBool: false,
+          clue: 'تخيل ثلج طبيعي على شاطئ جدة في يوليو... هممم.',
+          explanation: 'خطأ! جدة مدينة ساحلية ذات مناخ بحري دافئ، ولا يوجد بها ثلج طبيعي في الهواء الطلق.',
+        },
+      ],
+
+      /* ---------------- مكة المكرمة (8 أسئلة وتحديات متنوعة) ---------------- */
+      makkah: [
+        {
+          type: 'mcq',
+          category: 'اختياري • تاريخ وألقاب',
+          points: 100,
+          question: 'إذا جاك سؤال في مسابقة عن اللقب الأشهر لمكة المكرمة، وش تختار؟',
+          options: ['واحة النخيل الخضراء', 'مدينة الضباب الجنوبية', 'أم القرى', 'بوابة الشمال'],
+          answerIndex: 2,
+          clue: 'لقب جليل ورد في القرآن الكريم ويحمل مكانة عظيمة.',
+          explanation: 'تُعرف مكة المكرمة بـ «أم القرى» لمكانتها التاريخية والدينية العظيمة.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • جغرافيا ومعالم',
+          points: 100,
+          question: 'يقع غار حراء في جبل النور بمكة المكرمة؟',
+          correctBool: true,
+          clue: 'جبل النور وغار حراء مرتبطان بتاريخ مكة المكرمة.',
+          explanation: 'صح! يقع غار حراء في جبل النور شمال شرق المسجد الحرام بمكة المكرمة.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • ضيافة سعودية',
+          points: 110,
+          question: 'أول ما يُقدم للضيف في مجالس الاستقبال والضيافة الأصيلة في مكة والمدن السعودية:',
+          options: ['القهوة السعودية مع التمر', 'حساء البطاطس بالكريمة', 'مشروب الطاقة المثلج', 'الشوكولاتة السائلة فقط'],
+          answerIndex: 0,
+          clue: 'رمز الكرم وحسن الوفادة الذي يرحب بالزائر من أول لحظة.',
+          explanation: 'القهوة السعودية والتمر من أرقى مظاهر الضيافة وحفاوة الاستقبال في المملكة.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • تنظيم الرحلة',
+          points: 100,
+          question: 'منصة «أنشدني | Ask Me» تساعد الزائر في تنظيم مواعيد زيارته ومعرفة مواقع الأماكن والخدمات بسهولة؟',
+          correctBool: true,
+          clue: 'هذا أصل فكرة المشروع: تجميع المعلومة بدل التشتت!',
+          explanation: 'صح! صُمم مشروع «أنشدني | Ask Me» لتجميع المعلومات السياحية وتسهيل الوصول للوجهات والجدولة.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • معلومات وإرشاد',
+          points: 110,
+          question: 'عشان تتجنب زحمة وقت الذروة وتنظم يومك في مكة المكرمة، وش أفضل خطوة؟',
+          options: [
+            'تطلع بدون أي خطة وتدور في نفس الشارع 3 ساعات',
+            'تعتمد على جدول منظم وتتحقق من الأوقات والمواقع مسبقاً',
+            'تسأل جمل عابر عن مواعيد المتاجر',
+            'تفتح الخريطة بعد ما ترجع الفندق',
+          ],
+          answerIndex: 1,
+          clue: 'التخطيط المسبق والجدولة يوفران الوقت والجهد خصوصاً في أوقات الذروة.',
+          baitJokes: {
+            2: 'الجمال صبورة، بس مو خبيرة في جداول المطاعم والفعاليات!',
+          },
+          explanation: 'تنظيم الجدول ومعرفة المواقع والأوقات مسبقاً يجعل تجربة الزيارة أكثر سلاسة وراحة.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'order',
+          category: 'تحدي ترتيب • خطوات الاستعداد للزيارة',
+          points: 130,
+          question: 'رتب خطوات الزائر الذكي قبل وأثناء زيارة مكة المكرمة:',
+          instruction: 'انقر بالترتيب من (1) البداية إلى (3) النهاية:',
+          items: [
+            'تحديد الوجهات والمواعيد المناسبة للوقت',
+            'الاستفسار عن المدينة والاطلاع على دليل أنشدني',
+            'مشاركة التجربة والتقييم لإفادة الزوار الآخرين',
+          ],
+          correctOrder: [1, 0, 2],
+          clue: 'تبدأ بالاستكشاف والاستفسار، ثم الجدولة، وتختم بمشاركة التجربة.',
+          explanation: 'الاستكشاف ثم الجدولة ثم مشاركة التجربة يعكس رحلة المستخدم المتكاملة في المنصة.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • هوية المشروع',
+          points: 100,
+          question: 'مكة المكرمة من ضمن المدن الخمس الرئيسية التي يغطيها مشروع التخرج «أنشدني | Ask Me»؟',
+          correctBool: true,
+          clue: 'الرياض، جدة، مكة المكرمة، المدينة المنورة، وأبها — خمس مدن متكاملة!',
+          explanation: 'صح! مكة المكرمة إحدى المدن السعودية الخمس الرئيسية في منصة «أنشدني | Ask Me».',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'pick_mismatches',
+          category: 'تحدي التطابق • مفاهيم مكة',
+          points: 130,
+          question: 'اختر العبارتين الصحيحتين المرتبطتين بمكة المكرمة:',
+          instruction: 'حدد (2) من الخيارات التالية:',
+          requiredCount: 2,
+          items: [
+            'تُعرف بلقب أم القرى',
+            'تقع على ساحل الخليج العربي',
+            'يوجد بها جبل النور وغار حراء',
+            'تُلقب بعروس الجنوب والضباب',
+          ],
+          correctIndices: [0, 2],
+          clue: 'انتبه للّقب الجنوبي وللخليج العربي؛ كلاهما ليس لمكة!',
+          explanation: 'لقب «أم القرى» وجبل النور وغار حراء من السمات والمعالم المرتبطة بمكة المكرمة.',
+        },
+      ],
+
+      /* ---------------- المدينة المنورة (8 أسئلة وتحديات متنوعة) ---------------- */
+      madinah: [
+        {
+          type: 'mcq',
+          category: 'اختياري • تاريخ ومعالم',
+          points: 100,
+          question: 'ما أول مسجد بُني في الإسلام وتقع أطرافه في المدينة المنورة؟',
+          options: ['مسجد القبلتين', 'مسجد قباء', 'مسجد الميقات', 'مسجد الغمامة'],
+          answerIndex: 1,
+          clue: 'اسمه يبدأ بحرف القاف وله فضل عظيم في السنة النبوية.',
+          explanation: 'مسجد قباء هو أول مسجد أُسس على التقوى، ويُعد من أبرز المعالم التاريخية في المدينة المنورة.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • ألقاب المدينة',
+          points: 100,
+          question: 'من الأسماء والصفات المعروفة للمدينة المنورة «طيبة الطيبة»؟',
+          correctBool: true,
+          clue: 'اسم يبعث على الطمأنينة والسكينة.',
+          explanation: 'صح! تُعرف المدينة المنورة بأسماء جليلة منها «طيبة الطيبة».',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • خيرات المدينة',
+          points: 110,
+          question: 'لو بتجيب هدية غذائية مشهورة من المدينة المنورة لأهلك، وش الأبرز؟',
+          options: ['التمور المتنوعة وعلى رأسها العجوة', 'الأسماك المجففة', 'الزبيب الأوروبي', 'رقائق الذرة المحلاة'],
+          answerIndex: 0,
+          clue: 'تشتهر بها مزارع المدينة وتُقدم كهدايا فاخرة للزوار.',
+          explanation: 'تشتهر المدينة المنورة بتمورها المتنوعة، وتُعد عجوة المدينة من أشهرها.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • معالم تاريخية',
+          points: 100,
+          question: 'مسجد القبلتين يقع في جدة على كورنيش البحر الأحمر؟',
+          correctBool: false,
+          clue: 'امسك فراملك! مسجد القبلتين له قصة ومعلم معروف في مدينة أخرى.',
+          explanation: 'خطأ! مسجد القبلتين من المعالم التاريخية الشهيرة في المدينة المنورة.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • تجربة الزائر',
+          points: 110,
+          question: 'كيف تفيد الخريطة التفاعلية في «أنشدني» زائر المدينة المنورة؟',
+          options: [
+            'تساعد في تحديد مواقع الوجهات ومعرفة تفاصيلها بوضوح',
+            'تُخفي أسماء الشوارع عمداً',
+            'تعمل فقط في حال إغلاق الهاتف',
+            'تُستخدم لطلب وجبات منزلية فقط',
+          ],
+          answerIndex: 0,
+          clue: 'الخريطة التفاعلية وُجدت لتسهيل الوصول وتوضيح الموقع.',
+          explanation: 'تساعد الخريطة التفاعلية الزائر على تحديد مواقع الأماكن والمعالم والوصول إليها بسهولة.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'order',
+          category: 'تحدي ترتيب • تنظيم جدول الزائر',
+          points: 130,
+          question: 'رتب خطوات استخدام قسم «جدولي» لتنسيق رحلة في المدينة المنورة:',
+          instruction: 'اضغط بالترتيب الصحيح من (1) إلى (3):',
+          items: [
+            'مراجعة الخطة والالتزام بالمواعيد المحددة للزيارة',
+            'اختيار الأماكن والأنشطة المناسبة لوقت الزائر',
+            'إضافتها في التقويم وتوثيق الذكريات',
+          ],
+          correctOrder: [1, 2, 0],
+          clue: 'أولاً تختار المكان، ثم تضيفه وتوثقه في الجدول، ثم تراجع وتلتزم بالوقت.',
+          explanation: 'اختيار الوجهة، ثم جدولتها وتوثيقها، ثم متابعة الخطة يمنح الزائر تنظيماً مريحاً.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'pick_mismatches',
+          category: 'تحدي اصطياد الدخيل • المدينة المنورة',
+          points: 130,
+          question: 'اختر الخيارين الصحيحين المرتبطين بالمدينة المنورة:',
+          instruction: 'حدد (2) من الخيارات التالية:',
+          requiredCount: 2,
+          items: [
+            'مسجد قباء',
+            'قصر المصمك',
+            'تشتهر بالتمور والعجوة',
+            'تُعرف بعروس الضباب',
+          ],
+          correctIndices: [0, 2],
+          clue: 'قصر المصمك في الرياض، وعروس الضباب لقب لأبها.',
+          explanation: 'مسجد قباء واشتهارها بالتمور والعجوة من أبرز ما يرتبط بالمدينة المنورة.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • استكشاف المعالم',
+          points: 100,
+          question: 'الاطلاع على نبذة واضحة وموثوقة عن المعلم قبل زيارته يثري تجربة الزائر؟',
+          correctBool: true,
+          clue: 'لما تعرف القصة ورا المكان، تجربتك تختلف تماماً.',
+          explanation: 'صح! معرفة نبذة موثوقة عن المعلم تضيف عمقاً ثقافياً وتجعل الزيارة أكثر فائدة.',
+        },
+      ],
+
+      /* ---------------- الرياض (8 أسئلة وتحديات متنوعة) ---------------- */
+      riyadh: [
+        {
+          type: 'mcq',
+          category: 'اختياري • معالم وتاريخ',
+          points: 100,
+          question: 'لو دخلت حصناً طينياً عريقاً وسط الرياض يروي قصة تاريخية مهمة، وش اسمه؟',
+          options: ['قصر شبرا', 'قصر المصمك', 'قلعة المويلح', 'قصر القشلة'],
+          answerIndex: 1,
+          clue: 'أشهر معلم تراثي في قلب الرياض القديمة.',
+          explanation: 'قصر المصمك معلم تاريخي بارز في الرياض يرتبط بتاريخ تأسيس المملكة.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • عمارة نجدية',
+          points: 100,
+          question: 'تتميز العمارة النجدية التقليدية باستخدام الطين واللبن والزخارف الهندسية الأصيلة؟',
+          correctBool: true,
+          clue: 'كما يظهر بوضوح في حي الطريف بالدرعية والمعالم التراثية النجدية.',
+          explanation: 'صح! تعتمد العمارة النجدية على الطين واللبن وتُبرز هوية معمارية أصيلة.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • تخطيط الرحلات',
+          points: 110,
+          question: 'الرياض مدينة كبيرة ومتنوعة بالفعاليات والمطاعم والأماكن؛ وش يريح الزائر أكثر؟',
+          options: [
+            'تصفية البحث حسب المدينة والقسم (أماكن / مطاعم / فعاليات)',
+            'حفظ أسماء كل الشوارع غيباً في ساعة واحدة',
+            'تجاهل التصنيفات والبحث العشوائي دائماً',
+            'إغلاق الخريطة والاعتماد على الحدس فقط',
+          ],
+          answerIndex: 0,
+          clue: 'التصفية الذكية حسب المدينة والقسم تختصر الوقت وتوصل للخيار المناسب بسرعة.',
+          explanation: 'تصفية البحث حسب المدينة والقسم (أماكن، مطاعم، فعاليات) تجعل الوصول للخيار الأنسب أسرع.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • جغرافيا الرياض',
+          points: 100,
+          question: 'تقع مدينة الرياض في قلب المملكة العربية السعودية وهي عاصمتها؟',
+          correctBool: true,
+          clue: 'قلب المملكة وعاصمتها الإدارية والحيوية.',
+          explanation: 'صح! الرياض هي عاصمة المملكة العربية السعودية وتقع في وسطها.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • طرافة وذكاء',
+          points: 110,
+          question: 'صديقك قال: «أبي أروح مطعم وفعالية في الرياض اليوم بس ما ودي أفتح 10 تبويبات!» وش تقوله؟',
+          options: [
+            'اشتر 10 شاشات وحطهم جنب بعض',
+            'جرب «أنشدني | Ask Me» اللي يجمع الوجهات والمطاعم والفعاليات في مكان واحد',
+            'خلها للسنة الجاية بدون ما تبحث',
+            'اسأل القمر الصناعي مباشرة',
+          ],
+          answerIndex: 1,
+          clue: 'تجميع المعلومات في منصة واحدة هو الحل العملي الذكي.',
+          baitJokes: {
+            0: '10 شاشات؟ الميزانية بتزعل والغرفة بتسخن!',
+          },
+          explanation: 'يهدف موقع «أنشدني» إلى جمع الأماكن والمطاعم والفعاليات في منصة واحدة لتسهيل الوصول إليها.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'order',
+          category: 'تحدي ترتيب • مسار البحث في المنصة',
+          points: 130,
+          question: 'رتب خطوات الوصول للوجهة المطلوبة في منصة «أنشدني»:',
+          instruction: 'اختر الترتيب المنطقي من (1) إلى (3):',
+          items: [
+            'استعراض التفاصيل والموقع على الخريطة',
+            'اختيار المدينة (مثل الرياض) وتحديد القسم',
+            'إضافة الوجهة للجدول أو مشاركة الرأي',
+          ],
+          correctOrder: [1, 0, 2],
+          clue: 'تبدأ بتحديد المدينة والقسم، ثم استعراض التفاصيل والخريطة، ثم الجدولة أو الرأي.',
+          explanation: 'اختيار المدينة والقسم، ثم الاطلاع على التفاصيل والخريطة، ثم الجدولة أو التقييم يختصر رحلة البحث.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • تقييم الزوار',
+          points: 100,
+          question: 'قسم «آراء الناس» في المنصة يساعد الزوار على مشاركة التجارب والاطلاع على انطباعات الآخرين؟',
+          correctBool: true,
+          clue: 'تجارب الزوار تضيف مصداقية وتساعد غيرهم في الاختيار.',
+          explanation: 'صح! يتيح قسم «آراء الناس» مشاركة التجارب والتقييمات لتسهيل قرار الزائر.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'pick_mismatches',
+          category: 'تحدي التطابق • الرياض وهويتها',
+          points: 130,
+          question: 'اختر الخيارين المرتبطين بالرياض:',
+          instruction: 'حدد (2) من الخيارات التالية:',
+          requiredCount: 2,
+          items: [
+            'قصر المصمك التاريخي',
+            'جبل النور وغار حراء',
+            'عاصمة المملكة العربية السعودية',
+            'منتزه السودة في عسير',
+          ],
+          correctIndices: [0, 2],
+          clue: 'واحد في مكة والثاني في عسير؛ اختر ما يخص الرياض فقط.',
+          explanation: 'قصر المصمك وكونها عاصمة المملكة من أبرز ما يميز الرياض.',
+        },
+      ],
+
+      /* ---------------- أبها (8 أسئلة وتحديات متنوعة) ---------------- */
+      abha: [
+        {
+          type: 'mcq',
+          category: 'اختياري • طبيعة ومناخ',
+          points: 100,
+          question: 'إذا شفت ضباب يلف الجبال ونسيم بارد منعش في الصيف، فأنت غالباً في:',
+          options: ['أبها وعسير', 'وسط الكثبان الرملية الجافة', 'رصيف ميناء تجاري', 'قبو تحت الأرض'],
+          answerIndex: 0,
+          clue: 'تُلقب بـ «عروس الجنوب» و«مدينة الضباب».',
+          explanation: 'تشتهر أبها ومنطقة عسير بمرتفعاتها الخضراء وضبابها وأجوائها اللطيفة.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • فنون وتراث',
+          points: 100,
+          question: 'يُعد «القط العسيري» من الفنون التراثية الأصيلة المرتبطة بمنطقة عسير وأبها؟',
+          correctBool: true,
+          clue: 'فن زخرفي هندسي بألوان زاهية وله مكانة ثقافية عريقة.',
+          explanation: 'صح! القط العسيري فن تراثي عريق يميز منطقة عسير وأبها.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • وجهات ومرتفعات',
+          points: 110,
+          question: 'أي وجهة تُعد من أشهر المرتفعات والمنتزهات الجبلية في منطقة عسير قرب أبها؟',
+          options: ['منتزه السودة', 'شاطئ نصف القمر', 'قصر المصمك', 'مسجد قباء'],
+          answerIndex: 0,
+          clue: 'مرتفعات خضراء وأشجار عرعر وإطلالات واسعة.',
+          explanation: 'منتزه السودة من أبرز الوجهات الطبيعية في عسير بإطلالاته المرتفعة وأجوائه الجبلية.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • ملابس في أبها',
+          points: 100,
+          question: 'في أبها وقت الضباب والارتفاعات، أحياناً تحتاج قطعة خفيفة إضافية حتى لو كنت جاي من مكان حار؟',
+          correctBool: true,
+          clue: 'فارق الارتفاع والجو العليل يخلون الجاكيت الخفيف صديقك الصدوق!',
+          explanation: 'صح! نظراً لارتفاع أبها وأجوائها المعتدلة والضبابية أحياناً، يُستحسن اصطحاب قطعة خفيفة مناسبة.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • مواقف خفيفة',
+          points: 110,
+          question: 'صورت منظر الضباب في أبها وطلعت الصورة كلها بيضاء من كثر الضباب! وش تسوي؟',
+          options: [
+            'تضحك وتصور مرة ثانية بعد ما ينقشع الضباب شوي وتوثق ذكراك',
+            'تزعل وتلغي الرحلة كلها',
+            'تطالب الضباب يدفع تعويض',
+            'تقلب الكاميرا للخلف وتنتظر شروق الشمس من الغرب',
+          ],
+          answerIndex: 0,
+          clue: 'الضباب جزء من متعة أبها، والروح الرياضية أحلى ما في الرحلة.',
+          baitJokes: {
+            2: 'الضباب ما معه محفظة، بس معه أجواء تفتح النفس!',
+          },
+          explanation: 'المرونة وحسن التخطيط يجعل الرحلة ممتعة حتى مع تغيرات الأجواء والضباب.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'order',
+          category: 'تحدي ترتيب • تجهيز رحلة لأبها',
+          points: 130,
+          question: 'رتب خطوات تجهيز رحلة ممتعة إلى أبها:',
+          instruction: 'اضغط بالترتيب من (1) إلى (3):',
+          items: [
+            'الاستمتاع بالوجهات الجبلية والفعاليات وتوثيق الصور',
+            'استعراض وجهات أبها ومواعيدها وتجهيز الملابس المناسبة',
+            'مشاركة انطباعك وتقييمك بعد العودة',
+          ],
+          correctOrder: [1, 0, 2],
+          clue: 'الاستعداد والاطلاع أولاً، ثم الاستمتاع والتوثيق، ثم مشاركة التقييم.',
+          explanation: 'الاطلاع والاستعداد المسبق يعززان الاستمتاع بالرحلة ومشاركة التجربة لاحقاً.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'pick_mismatches',
+          category: 'تحدي اصطياد الدخيل • أبها وعسير',
+          points: 130,
+          question: 'اختر الخيارين المرتبطين بأبها ومنطقة عسير:',
+          instruction: 'حدد (2) من الخيارات التالية:',
+          requiredCount: 2,
+          items: [
+            'القط العسيري التراثي',
+            'واجهة جدة البحرية',
+            'منتزه السودة وأجواء الضباب',
+            'غار حراء في جبل النور',
+          ],
+          correctIndices: [0, 2],
+          clue: 'انتبه: واحدة في جدة وواحدة في مكة؛ اختر ما يخص أبها وعسير.',
+          explanation: 'القط العسيري ومنتزه السودة من أبرز السمات والوجهات المرتبطة بأبها وعسير.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • هوية المدن الخمس',
+          points: 100,
+          question: 'أبها هي المدينة الخامسة ضمن المدن السعودية الخمس التي يضمها مشروع «أنشدني | Ask Me»؟',
+          correctBool: true,
+          clue: 'الرياض، جدة، مكة المكرمة، المدينة المنورة، وأبها — اكتملت الخماسية!',
+          explanation: 'صح! تُكمل أبها قائمة المدن الخمس الرئيسية في مشروع «أنشدني | Ask Me».',
+        },
+      ],
+
+      /* ---------------- تحدي سريع (8 أسئلة وتحديات شاملة للمشروع والمدن) ---------------- */
+      quick: [
+        {
+          type: 'mcq',
+          category: 'اختياري • عن المشروع',
+          points: 120,
+          question: 'ما اسم مشروع التخرج الذي تلعب تحديه الآن في ركن العرض؟',
+          options: ['تائه بلا خريطة', 'أنشدني | Ask Me', 'دليل الكواكب', 'مفكرة الطقس فقط'],
+          answerIndex: 1,
+          clue: 'الاسم واضح في العنوان وفي شعار المشروع!',
+          explanation: 'اسم المشروع هو «أنشدني | Ask Me» لاستكشاف الوجهات في المدن السعودية الخمس.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • التقنيات والأدوات',
+          points: 120,
+          question: 'اعتمد مشروع «أنشدني | Ask Me» على تقنيات ويب وخرائط تفاعلية مثل HTML5 وCSS3 وJavaScript وLeaflet؟',
+          correctBool: true,
+          clue: 'تظهر في بطاقة الأدوات والتقنيات في بوستر وعرض المشروع.',
+          explanation: 'صح! يعتمد المشروع على تقنيات الويب الحديثة مع خريطة تفاعلية عبر Leaflet وOpenStreetMap.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • الفئة المستهدفة',
+          points: 120,
+          question: 'من يستفيد من منصة «أنشدني | Ask Me»؟',
+          options: [
+            'السياح والزوار والمقيمون والعائلات الباحثون عن وجهات وفعاليات',
+            'الروبوتات الفضائية في المريخ فقط',
+            'مستخدمو الآلات الحاسبة القديمة فقط',
+            'لا أحد، المنصة مخفية عن الجميع',
+          ],
+          answerIndex: 0,
+          clue: 'كل من يبحث عن وجهة أو مطعم أو فعالية أو يخطط لرحلته.',
+          explanation: 'تخدم المنصة الزوار والسياح والمقيمين والعائلات وكل من يبحث عن وجهات وفعاليات ومطاعم.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • تكتيك اللعب',
+          points: 120,
+          question: 'هل الإجابة «أ» هي الإجابة الصحيحة دائماً في هذه اللعبة؟',
+          correctBool: false,
+          clue: 'جرب تضغط صح وتضحك... تنويع الإجابات يخلي اللعبة أمتع وأعدل!',
+          explanation: 'خطأ! قمنا بتنويع مواقع الإجابات الصحيحة بين الخيارات والأنواع حتى يكون التحدي حقيقياً وممتعاً.',
+        },
+        {
+          type: 'mcq',
+          category: 'اختياري • التطوير المستقبلي',
+          points: 120,
+          question: 'من أفكار التطوير المستقبلي المقترحة لمشروع «أنشدني | Ask Me»:',
+          options: [
+            'إضافة مدن جديدة وإطلاق تطبيق جوال (iOS / Android) ودعم لغات إضافية',
+            'حذف الخريطة وتقليل المدن إلى صفر',
+            'منع إضافة أي فعاليات جديدة مستقبلاً',
+            'تحويله إلى دفتر ورقي غير رقمي فقط',
+          ],
+          answerIndex: 0,
+          clue: 'التوسع في المدن والتطبيقات واللغات يرفع قيمة المنصة للزوار.',
+          explanation: 'من أبرز خطط التطوير المستقبلي: إضافة مدن جديدة، إطلاق تطبيق جوال، ودعم لغات إضافية.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'order',
+          category: 'تحدي ترتيب • مراحل بناء المشروع',
+          points: 140,
+          question: 'رتب مراحل منهجية العمل في مشروع التخرج من البداية للنهاية:',
+          instruction: 'اضغط بالترتيب الصحيح من (1) إلى (3):',
+          items: [
+            'برمجة الواجهات والخريطة التفاعلية وبناء النظام',
+            'جمع المتطلبات وتحليل احتياجات الزوار وبناء النماذج الأولية',
+            'فحص التوافق وتجربة المستخدم والتأكد من جاهزية المنصة',
+          ],
+          correctOrder: [1, 0, 2],
+          clue: 'التحليل والتصميم يسبقان التطوير، والاختبار يأتي لضمان الجودة وتجربة المستخدم.',
+          explanation: 'التحليل والتصميم ثم التطوير ثم الاختبار يضمن بناء نظام متكامل وسلس.',
+        },
+        {
+          type: 'challenge',
+          challengeMode: 'pick_mismatches',
+          category: 'تحدي المدن الخمس • اصطياد الدخيل',
+          points: 140,
+          question: 'اختر مدينتين من المدن الخمس الأساسية لمشروع «أنشدني»:',
+          instruction: 'حدد (2) من الخيارات التالية:',
+          requiredCount: 2,
+          items: [
+            'الرياض',
+            'لندن',
+            'أبها',
+            'طوكيو',
+          ],
+          correctIndices: [0, 2],
+          clue: 'الرياض وأبها ضمن المدن الخمس؛ أما لندن وطوكيو فخارج التشكيلة!',
+          explanation: 'الرياض وأبها من المدن الخمس الرئيسية في المشروع إلى جانب جدة ومكة المكرمة والمدينة المنورة.',
+        },
+        {
+          type: 'tf',
+          category: 'صح وخطأ • تلميح سطر واحد',
+          points: 120,
+          question: 'استخدام زر «تحدي سطر واحد» يعطيك تلميحاً ذكياً مختصراً مقابل خصم 25 نقطة؟',
+          correctBool: true,
+          clue: 'مفيد جداً لما تحتار بين خيارين وتبي دفعة خفيفة!',
+          explanation: 'صح! يتيح زر «تحدي سطر واحد» تلميحاً مختصراً مقابل خصم 25 نقطة.',
+        },
+      ],
+    };
+
+    const TOTAL_ROUND_QUESTIONS = 6;
+    const CLUE_PENALTY = 25;
+    const TIMER_DURATION = 20;
+    const LEADERBOARD_STORAGE_KEY = 'anshdni_booth_leaderboard_v1';
+    const SAVED_PLAYER_NAME_KEY = 'anshdni_saved_player_name_v1';
+    const SAVED_PLAYERS_HISTORY_KEY = 'anshdni_saved_players_history_v1';
+
+    /* =========================================================================
+       6. محرك العجلة، تحميل الأسئلة والتحديات، التلميحات، والمؤقت
+       ========================================================================= */
+    function clearQuestionTimers() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      if (state.tickInterval) {
+        clearInterval(state.tickInterval);
+        state.tickInterval = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      clearQuestionTimers();
+      if (!state.timerEnabled || state.answeredCurrent || !state.currentQuestion) {
+        el.timerBox.classList.add('hidden');
+        return;
+      }
+
+      state.timeLeft = TIMER_DURATION;
+      el.timerSeconds.textContent = state.timeLeft;
+      el.timerBox.classList.remove('hidden');
+      el.timerBox.classList.add('flex');
+
+      state.timerInterval = setInterval(() => {
+        if (state.answeredCurrent) {
+          clearQuestionTimers();
+          return;
+        }
+        state.timeLeft -= 1;
+        el.timerSeconds.textContent = Math.max(0, state.timeLeft);
+
+        if (state.timeLeft > 0 && state.timeLeft <= 5) {
+          sound.playTick();
+        }
+
+        if (state.timeLeft <= 0) {
+          clearQuestionTimers();
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function getFilteredQuestionsForCity(cityId) {
+      const cityList = QUESTION_BANK[cityId] || QUESTION_BANK.quick;
+      const typeFilter = state.selectedQuestionType || 'all';
+      if (typeFilter === 'all') {
+        return cityList;
+      }
+      const matched = cityList.filter((q) => q.type === typeFilter);
+      return matched.length > 0 ? matched : cityList;
+    }
+
+    function pickNextQuestionForCity(cityId) {
+      const pool = getFilteredQuestionsForCity(cityId);
+      const indexed = pool.map((q, idx) => ({ q, id: `${cityId}_${idx}` }));
+      let unasked = indexed.filter((item) => !state.askedQuestionIds.has(item.id));
+
+      if (unasked.length === 0) {
+        indexed.forEach((item) => state.askedQuestionIds.delete(item.id));
+        unasked = indexed;
+      }
+
+      const chosen = unasked[Math.floor(Math.random() * unasked.length)];
+      state.askedQuestionIds.add(chosen.id);
+      return chosen.q;
+    }
+
+    function renderMcqOrTfOptions(question) {
+      el.optionsContainer.innerHTML = '';
+      el.optionsContainer.classList.remove('hidden');
+      el.interactiveChallengeBox.classList.add('hidden');
+
+      if (question.type === 'tf') {
+        const tfChoices = [
+          { label: 'صح ✓', value: true, letter: 'أ' },
+          { label: 'خطأ ✕', value: false, letter: 'ب' },
+        ];
+
+        tfChoices.forEach((choice) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'choice-btn w-full text-right p-4 rounded-2xl bg-iceBlue/60 hover:bg-iceBlue border-2 border-blue-200 hover:border-royal text-navy font-extrabold text-sm sm:text-base flex items-center justify-between cursor-pointer';
+          btn.innerHTML = `
+            <span class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-white text-royal font-black text-xs flex items-center justify-center border border-blue-200">${choice.letter}</span>
+              <span>${choice.label}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            if (state.answeredCurrent) return;
+            const isCorrect = choice.value === Boolean(question.correctBool);
+            finalizeAnswer(isCorrect, isCorrect ? null : 'فكر في المعلومة بهدوء؛ الجواب العكسي هو الأقرب للواقع!');
+          });
+          el.optionsContainer.appendChild(btn);
+        });
+        return;
+      }
+
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      const optionsList = Array.isArray(question.options) ? question.options : [];
+      optionsList.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'choice-btn w-full text-right p-4 rounded-2xl bg-iceBlue/60 hover:bg-iceBlue border-2 border-blue-200 hover:border-royal text-navy font-bold text-sm sm:text-base flex items-start gap-3 cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-white text-royal font-black text-xs flex items-center justify-center border border-blue-200 shrink-0 mt-0.5">${letters[idx] || idx + 1}</span>
+          <span class="leading-snug">${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (state.answeredCurrent) return;
+          const isCorrect = idx === question.answerIndex;
+          const joke = question.baitJokes && question.baitJokes[idx] ? question.baitJokes[idx] : null;
+          finalizeAnswer(isCorrect, joke);
+        });
+        el.optionsContainer.appendChild(btn);
+      });
+    }
+
+    function renderInteractiveChallenge(question) {
+      el.optionsContainer.classList.add('hidden');
+      el.interactiveChallengeBox.classList.remove('hidden');
+      el.challengeInstruction.textContent = question.instruction || 'أكمل التحدي ثم اضغط «اعتمد إجابة التحدي».';
+      el.challengeItemsArea.innerHTML = '';
+
+      state.challengeOrderSelection = [];
+      state.challengePickedIndices = new Set();
+
+      const items = Array.isArray(question.items) ? question.items : [];
+      items.forEach((itemText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.itemIdx = String(idx);
+        btn.className =
+          'challenge-item-btn w-full text-right p-3.5 rounded-xl bg-white hover:bg-blue-50 border-2 border-blue-200 text-navy font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer';
+        btn.innerHTML = `
+          <span>${itemText}</span>
+          <span class="challenge-badge px-2.5 py-1 rounded-lg bg-iceBlue text-royal font-black text-xs shrink-0">اختيار</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (state.answeredCurrent) return;
+          sound.playClick();
+
+          if (question.challengeMode === 'order') {
+            const existingPos = state.challengeOrderSelection.indexOf(idx);
+            if (existingPos !== -1) {
+              state.challengeOrderSelection.splice(existingPos, 1);
+            } else if (state.challengeOrderSelection.length < items.length) {
+              state.challengeOrderSelection.push(idx);
+            }
+            refreshChallengeVisuals(question);
+          } else {
+            const maxPick = question.requiredCount || 2;
+            if (state.challengePickedIndices.has(idx)) {
+              state.challengePickedIndices.delete(idx);
+            } else {
+              if (state.challengePickedIndices.size >= maxPick) {
+                const firstVal = state.challengePickedIndices.values().next().value;
+                state.challengePickedIndices.delete(firstVal);
+              }
+              state.challengePickedIndices.add(idx);
+            }
+            refreshChallengeVisuals(question);
+          }
+        });
+
+        el.challengeItemsArea.appendChild(btn);
+      });
+    }
+
+    function refreshChallengeVisuals(question) {
+      const buttons = el.challengeItemsArea.querySelectorAll('.challenge-item-btn');
+      buttons.forEach((btn) => {
+        const idx = Number(btn.dataset.itemIdx);
+        const badge = btn.querySelector('.challenge-badge');
+
+        if (question.challengeMode === 'order') {
+          const pos = state.challengeOrderSelection.indexOf(idx);
+          if (pos !== -1) {
+            btn.className =
+              'challenge-item-btn w-full text-right p-3.5 rounded-xl bg-royal text-white border-2 border-royal font-extrabold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer';
+            badge.className = 'challenge-badge px-2.5 py-1 rounded-lg bg-white text-royal font-black text-xs shrink-0';
+            badge.textContent = `#${pos + 1}`;
+          } else {
+            btn.className =
+              'challenge-item-btn w-full text-right p-3.5 rounded-xl bg-white hover:bg-blue-50 border-2 border-blue-200 text-navy font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer';
+            badge.className = 'challenge-badge px-2.5 py-1 rounded-lg bg-iceBlue text-royal font-black text-xs shrink-0';
+            badge.textContent = 'اختر الترتيب';
+          }
+        } else {
+          const picked = state.challengePickedIndices.has(idx);
+          if (picked) {
+            btn.className =
+              'challenge-item-btn w-full text-right p-3.5 rounded-xl bg-royal text-white border-2 border-royal font-extrabold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer';
+            badge.className = 'challenge-badge px-2.5 py-1 rounded-lg bg-white text-royal font-black text-xs shrink-0';
+            badge.textContent = 'محدد ✓';
+          } else {
+            btn.className =
+              'challenge-item-btn w-full text-right p-3.5 rounded-xl bg-white hover:bg-blue-50 border-2 border-blue-200 text-navy font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer';
+            badge.className = 'challenge-badge px-2.5 py-1 rounded-lg bg-iceBlue text-royal font-black text-xs shrink-0';
+            badge.textContent = 'تحديد';
+          }
+        }
+      });
+    }
+
+    function resetCurrentChallenge() {
+      sound.playClick();
+      if (!state.currentQuestion || state.answeredCurrent) return;
+      state.challengeOrderSelection = [];
+      state.challengePickedIndices = new Set();
+      refreshChallengeVisuals(state.currentQuestion);
+    }
+
+    function handleChallengeSubmit() {
+      sound.playClick();
+      const q = state.currentQuestion;
+      if (!q || state.answeredCurrent) return;
+
+      if (q.challengeMode === 'order') {
+        const expected = q.correctOrder || [];
+        if (state.challengeOrderSelection.length < expected.length) {
+          showBanner(`اختر ترتيب جميع العناصر (${expected.length}) أولاً قبل الاعتماد.`);
+          return;
+        }
+        const isCorrect = expected.every((val, i) => state.challengeOrderSelection[i] === val);
+        finalizeAnswer(isCorrect, isCorrect ? null : 'الترتيب يحتاج إعادة ضبط؛ راجع منطق الخطوات من البداية للنهاية.');
+      } else {
+        const needed = q.requiredCount || 2;
+        if (state.challengePickedIndices.size < needed) {
+          showBanner(`حدد (${needed}) من الخيارات أولاً قبل الاعتماد.`);
+          return;
+        }
+        const expectedSet = new Set(q.correctIndices || []);
+        const isCorrect =
+          state.challengePickedIndices.size === expectedSet.size &&
+          [...state.challengePickedIndices].every((idx) => expectedSet.has(idx));
+        finalizeAnswer(isCorrect, isCorrect ? null : 'واحد أو أكثر من الخيارات المحددة لا يطابق المطلوب بدقة.');
+      }
+    }
+
+    function selectCityAndLoadQuestion(city) {
+      hideBanner();
+      clearQuestionTimers();
+
+      state.currentCity = city;
+      state.currentQuestion = pickNextQuestionForCity(city.id);
+      state.clueUsed = false;
+      state.answeredCurrent = false;
+
+      el.idleStateView.classList.add('hidden');
+      el.summaryStateView.classList.add('hidden');
+      el.questionStateView.classList.remove('hidden');
+      el.feedbackArea.classList.add('hidden');
+      el.clueBox.classList.add('hidden');
+      el.clueBox.textContent = '';
+
+      el.oneLineClueBtn.disabled = false;
+      el.oneLineClueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      el.clueStatusLabel.textContent = 'تلميح مختصر من دليل أنشدني';
+
+      el.qCityBadge.textContent = `${city.badgeIcon} ${city.name}`;
+      el.qCategoryBadge.textContent = state.currentQuestion.category || 'تحدي ثقافي';
+      el.qPointsPill.textContent = `+${state.currentQuestion.points || 100} نقطة`;
+      el.questionText.textContent = state.currentQuestion.question;
+
+      if (state.currentQuestion.type === 'challenge') {
+        renderInteractiveChallenge(state.currentQuestion);
+      } else {
+        renderMcqOrTfOptions(state.currentQuestion);
+      }
+
+      if (state.timerEnabled) {
+        startQuestionTimer();
+      } else {
+        el.timerBox.classList.add('hidden');
+      }
+
+      updateHUD();
+    }
+
+    function useOneLineClue() {
+      if (state.clueUsed || state.answeredCurrent || !state.currentQuestion) return;
+      sound.playClick();
+      state.clueUsed = true;
+      state.score = Math.max(0, state.score - CLUE_PENALTY);
+
+      el.clueBox.textContent = `💡 سطر واحد: ${state.currentQuestion.clue || 'فكر في هوية المدينة ومعالمها البارزة.'}`;
+      el.clueBox.classList.remove('hidden');
+      el.clueStatusLabel.textContent = `تم استخدام التلميح (-${CLUE_PENALTY} نقطة)`;
+      el.oneLineClueBtn.disabled = true;
+      el.oneLineClueBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      updateHUD();
+    }
+
+    function finalizeAnswer(isCorrect, customJoke = null) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      clearQuestionTimers();
+
+      state.questionsAnswered += 1;
+      const basePoints = state.currentQuestion.points || 100;
+      let delta = 0;
+
+      if (isCorrect) {
+        sound.playCorrect();
+        state.correctAnswers += 1;
+        state.streak += 1;
+        const streakBonus = state.streak > 1 ? Math.min((state.streak - 1) * 15, 60) : 0;
+        delta = basePoints + streakBonus;
+        state.score += delta;
+
+        if (state.currentCity && state.currentCity.id !== 'quick') {
+          state.unlockedBadges.add(state.currentCity.id);
+        }
+
+        el.feedbackCard.className = 'p-4 rounded-2xl border mb-4 bg-emerald-50 border-emerald-200';
+        el.feedbackTitle.className = 'text-sm sm:text-base font-black text-emerald-900';
+        el.feedbackTitle.textContent =
+          state.streak >= 3
+            ? `إجابة رائعة وسلسلة متواصلة (${state.streak})! 🎉`
+            : 'إجابة صحيحة وموفقة! ✨';
+        el.feedbackDelta.className =
+          'text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white';
+        el.feedbackDelta.textContent = `+${delta} نقطة`;
+      } else {
+        sound.playWrong();
+        state.streak = 0;
+        delta = 0;
+
+        el.feedbackCard.className = 'p-4 rounded-2xl border mb-4 bg-rose-50 border-rose-200';
+        el.feedbackTitle.className = 'text-sm sm:text-base font-black text-rose-900';
+        el.feedbackTitle.textContent = customJoke || 'محاولة طيبة! خلنا نكمل ونجمع النقاط في الجولات الجاية.';
+        el.feedbackDelta.className =
+          'text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
+        el.feedbackDelta.textContent = '0 نقطة';
+      }
+
+      // تعطيل أزرار الخيارات والتحدي بعد الإجابة
+      el.optionsContainer.querySelectorAll('button').forEach((b) => {
+        b.disabled = true;
+        b.classList.add('opacity-75', 'cursor-default');
+      });
+      el.challengeItemsArea.querySelectorAll('button').forEach((b) => {
+        b.disabled = true;
+        b.classList.add('opacity-75', 'cursor-default');
+      });
+      el.submitChallengeBtn.disabled = true;
+      el.resetChallengeBtn.disabled = true;
+      el.oneLineClueBtn.disabled = true;
+
+      const expText = state.currentQuestion.explanation || '';
+      el.feedbackExplanation.textContent =
+        customJoke && isCorrect === false
+          ? `${customJoke} — ${expText}`
+          : expText;
+
+      el.feedbackArea.classList.remove('hidden');
+
+      if (state.questionsAnswered >= TOTAL_ROUND_QUESTIONS) {
+        el.nextBtnText.textContent = 'عرض ملخص الجولة 🏆';
+      } else {
+        el.nextBtnText.textContent = 'لف العجلة للسؤال التالي ←';
+      }
+
+      updateHUD();
+    }
+
+    function handleTimeOut() {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      state.questionsAnswered += 1;
+      state.streak = 0;
+      sound.playWrong();
+
+      el.feedbackCard.className = 'p-4 rounded-2xl border mb-4 bg-amber-50 border-amber-200';
+      el.feedbackTitle.className = 'text-sm sm:text-base font-black text-amber-900';
+      el.feedbackTitle.textContent = 'انتهى وقت المؤقت! ⏱️';
+      el.feedbackDelta.className =
+        'text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900';
+      el.feedbackDelta.textContent = '0 نقطة';
+      el.feedbackExplanation.textContent =
+        state.currentQuestion.explanation || 'لا بأس، يمكنك تفعيل أو إيقاف المؤقت من الأعلى حسب رغبتك.';
+
+      el.optionsContainer.querySelectorAll('button').forEach((b) => {
+        b.disabled = true;
+      });
+      el.submitChallengeBtn.disabled = true;
+      el.resetChallengeBtn.disabled = true;
+      el.oneLineClueBtn.disabled = true;
+
+      el.feedbackArea.classList.remove('hidden');
+      el.nextBtnText.textContent =
+        state.questionsAnswered >= TOTAL_ROUND_QUESTIONS ? 'عرض ملخص الجولة 🏆' : 'لف العجلة للسؤال التالي ←';
+      updateHUD();
+    }
+
+    function spinWheel() {
+      if (state.isSpinning) return;
+      hideBanner();
+      clearQuestionTimers();
+      sound.playClick();
+
+      // إذا اكتملت أسئلة الجولة الحالية، نبدأ جولة جديدة بسلاسة ثم نلف العجلة
+      if (state.questionsAnswered >= TOTAL_ROUND_QUESTIONS) {
+        state.score = 0;
+        state.streak = 0;
+        state.questionsAnswered = 0;
+        state.correctAnswers = 0;
+        state.unlockedBadges.clear();
+        state.askedQuestionIds.clear();
+        updateHUD();
+      }
+
+      state.isSpinning = true;
+      el.spinWheelBtn.disabled = true;
+      el.centerSpinBtn.disabled = true;
+
+      const sliceAngle = 360 / CITIES.length;
+      const chosenIndex = Math.floor(Math.random() * CITIES.length);
+      const targetCity = CITIES[chosenIndex];
+
+      // حساب زاوية الدوران بحيث يقف منتصف القطاع المختار تحت المؤشر العلوي
+      const sectorCenter = chosenIndex * sliceAngle + sliceAngle / 2;
+      const desiredMod = (360 - sectorCenter) % 360;
+      const currentMod = ((state.currentWheelAngle % 360) + 360) % 360;
+      const deltaAngle = ((desiredMod - currentMod) + 360) % 360;
+      const extraSpins = 5 * 360;
+      const nextAngle = state.currentWheelAngle + extraSpins + deltaAngle;
+
+      state.currentWheelAngle = nextAngle;
+      el.wheelRotator.style.transform = `rotate(${nextAngle}deg)`;
+
+      setTimeout(() => {
+        state.isSpinning = false;
+        el.spinWheelBtn.disabled = false;
+        el.centerSpinBtn.disabled = false;
+        selectCityAndLoadQuestion(targetCity);
+      }, 4250);
+    }
+
+    function handleNextStep() {
+      sound.playClick();
+      if (state.questionsAnswered >= TOTAL_ROUND_QUESTIONS) {
+        showSummaryScreen();
+      } else {
+        spinWheel();
+      }
+    }
+
+    function resetRound(startImmediately = false) {
+      clearQuestionTimers();
+      hideBanner();
+
+      state.score = 0;
+      state.streak = 0;
+      state.questionsAnswered = 0;
+      state.correctAnswers = 0;
+      state.unlockedBadges.clear();
+      state.askedQuestionIds.clear();
+      state.currentCity = null;
+      state.currentQuestion = null;
+      state.clueUsed = false;
+      state.answeredCurrent = false;
+      state.isSpinning = false;
+      el.spinWheelBtn.disabled = false;
+      el.centerSpinBtn.disabled = false;
+
+      updateHUD();
+
+      if (startImmediately) {
+        spinWheel();
+      } else {
+        el.questionStateView.classList.add('hidden');
+        el.summaryStateView.classList.add('hidden');
+        el.idleStateView.classList.remove('hidden');
+      }
+    }
+
+    /* =========================================================================
+       7. إدارة اسم اللاعب المحفوظ وملخص الجولة ولوحة المتصدرين
+       ========================================================================= */
+    function loadLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveScoreToLeaderboard(name, score, accuracy, badges) {
+      try {
+        const list = loadLeaderboard();
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+        list.push({
+          name: name || 'زائر الركن',
+          score: Number(score) || 0,
+          accuracy: Number(accuracy) || 0,
+          badges: Number(badges) || 0,
+          date: timeStr,
+        });
+        list.sort((a, b) => b.score - a.score || b.badges - a.badges);
+        localStorage.setItem(LEADERBOARD_STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
+      } catch (_) {}
+    }
+
+    function renderLeaderboard() {
+      if (!el.leaderboardList) return;
+      const list = loadLeaderboard();
+      el.leaderboardList.innerHTML = '';
+
+      if (list.length === 0) {
+        el.leaderboardList.innerHTML =
+          '<p class="text-xs text-slate-500 text-center py-4">لا توجد نتائج مسجلة بعد — أكمل جولة ليظهر اسمك هنا!</p>';
+        return;
+      }
+
+      list.forEach((entry, index) => {
+        const row = document.createElement('div');
+        row.className =
+          'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-iceBlue/70 border border-blue-100 text-xs sm:text-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-lg bg-royal text-white font-black text-xs flex items-center justify-center shrink-0">${index + 1}</span>
+            <div class="truncate">
+              <span class="font-extrabold text-navy">${entry.name}</span>
+              <span class="text-[11px] text-slate-500 mr-1.5">• دقة ${entry.accuracy}% • ${entry.badges} أوسمة</span>
+            </div>
+          </div>
+          <span class="font-black text-royal shrink-0">${entry.score} نقطة</span>
+        `;
+        el.leaderboardList.appendChild(row);
+      });
+    }
+
+    function loadSavedPlayerName() {
+      try {
+        return (localStorage.getItem(SAVED_PLAYER_NAME_KEY) || '').trim();
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function loadSavedPlayersHistory() {
+      try {
+        const raw = localStorage.getItem(SAVED_PLAYERS_HISTORY_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function persistPlayerName(rawName) {
+      const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ').slice(0, 32);
+      try {
+        if (cleaned) {
+          localStorage.setItem(SAVED_PLAYER_NAME_KEY, cleaned);
+          const history = loadSavedPlayersHistory().filter((n) => n !== cleaned);
+          history.unshift(cleaned);
+          localStorage.setItem(SAVED_PLAYERS_HISTORY_KEY, JSON.stringify(history.slice(0, 6)));
+        } else {
+          localStorage.removeItem(SAVED_PLAYER_NAME_KEY);
+        }
+      } catch (_) {}
+      syncPlayerNameUI();
+      return cleaned;
+    }
+
+    function syncPlayerNameUI() {
+      const saved = loadSavedPlayerName();
+      if (el.playerNameInput && document.activeElement !== el.playerNameInput) {
+        el.playerNameInput.value = saved;
+      }
+      if (el.welcomePlayerGreeting) {
+        el.welcomePlayerGreeting.textContent = saved || 'صديق أنشدني';
+      }
+      if (el.savedNameBadge) {
+        if (saved) {
+          el.savedNameBadge.textContent = `محفوظ: ${saved}`;
+          el.savedNameBadge.className =
+            'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-royal text-white border border-royal';
+        } else {
+          el.savedNameBadge.textContent = 'غير محفوظ';
+          el.savedNameBadge.className =
+            'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-royal border border-blue-200';
+        }
+      }
+      renderSavedPlayersHistoryChips();
+    }
+
+    function renderSavedPlayersHistoryChips() {
+      if (!el.savedPlayersQuickList) return;
+      const history = loadSavedPlayersHistory();
+      const currentSaved = loadSavedPlayerName();
+      if (history.length === 0) {
+        el.savedPlayersQuickList.classList.add('hidden');
+        el.savedPlayersQuickList.innerHTML = '';
+        return;
+      }
+
+      el.savedPlayersQuickList.classList.remove('hidden');
+      el.savedPlayersQuickList.innerHTML = '<span class="text-[11px] text-slate-500 font-bold">أسماء محفوظة:</span>';
+
+      history.forEach((name) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        const isCurrent = name === currentSaved;
+        chip.className = isCurrent
+          ? 'px-2.5 py-1 rounded-lg bg-royal text-white text-[11px] font-extrabold cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-navy text-[11px] font-bold border border-blue-200 transition cursor-pointer';
+        chip.textContent = name;
+        chip.addEventListener('click', () => {
+          sound.playClick();
+          if (el.playerNameInput) el.playerNameInput.value = name;
+          persistPlayerName(name);
+          showBanner(`تم تفعيل الاسم المحفوظ: ${name}`);
+        });
+        el.savedPlayersQuickList.appendChild(chip);
+      });
+    }
+
+    function getPlayerDisplayName() {
+      const inputVal = el.playerNameInput ? el.playerNameInput.value.trim() : '';
+      if (inputVal) {
+        return persistPlayerName(inputVal) || 'زائر الركن';
+      }
+      return loadSavedPlayerName() || 'زائر الركن';
+    }
+
+    function showSummaryScreen() {
+      clearQuestionTimers();
+      el.idleStateView.classList.add('hidden');
+      el.questionStateView.classList.add('hidden');
+      el.summaryStateView.classList.remove('hidden');
+
+      const playerName = getPlayerDisplayName();
+      const accuracy = state.questionsAnswered > 0
+        ? Math.round((state.correctAnswers / state.questionsAnswered) * 100)
+        : 0;
+      const fiveCitiesCount = CITIES.filter((c) => c.id !== 'quick').length;
+
+      el.summaryPlayerName.textContent = playerName;
+      el.summaryScore.textContent = state.score;
+      el.summaryAccuracy.textContent = `${accuracy}%`;
+      el.summaryBadges.textContent = `${state.unlockedBadges.size}/${fiveCitiesCount}`;
+
+      // عرض الأوسمة المفتوحة في الملخص
+      el.summaryBadgesList.innerHTML = '';
+      if (state.unlockedBadges.size === 0) {
+        el.summaryBadgesList.innerHTML =
+          '<span class="text-xs text-slate-500">لم يتم فتح أوسمة في هذه الجولة؛ جرب جولة أخرى واجمع الأوسمة!</span>';
+      } else {
+        CITIES.filter((c) => c.id !== 'quick' && state.unlockedBadges.has(c.id)).forEach((city) => {
+          const badge = document.createElement('span');
+          badge.className = 'px-3.5 py-1.5 rounded-xl bg-royal text-white text-xs font-extrabold shadow-sm';
+          badge.textContent = `${city.badgeIcon} وسام ${city.name}`;
+          el.summaryBadgesList.appendChild(badge);
+        });
+      }
+
+      saveScoreToLeaderboard(playerName, state.score, accuracy, state.unlockedBadges.size);
+      renderLeaderboard();
+    }
+
+    function downloadLeaderboardFile(format) {
+      const list = loadLeaderboard();
+      if (list.length === 0) {
+        showBanner('لا توجد نتائج محفوظة لتصديرها حالياً.');
+        return;
+      }
+
+      let content = '';
+      let mimeType = 'application/json;charset=utf-8';
+      let extension = 'json';
+
+      if (format === 'csv') {
+        const header = ['الترتيب', 'اسم اللاعب', 'النقاط', 'الدقة %', 'الأوسمة', 'الوقت'];
+        const rows = list.map((item, idx) => [
+          idx + 1,
+          `"${String(item.name || '').replace(/"/g, '""')}"`,
+          item.score,
+          item.accuracy,
+          item.badges,
+          `"${String(item.date || '').replace(/"/g, '""')}"`,
+        ]);
+        content = '\uFEFF' + [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        mimeType = 'text/csv;charset=utf-8';
+        extension = 'csv';
+      } else {
+        content = JSON.stringify(
+          {
+            project: 'أنشدني | Ask Me — تحدي المدن الخمس',
+            exportedAt: new Date().toISOString(),
+            results: list,
+          },
+          null,
+          2
+        );
+      }
+
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `anshdni-leaderboard.${extension}`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showBanner(`تم تنزيل ملف النتائج (${extension.toUpperCase()}) بنجاح.`);
+      } catch (_) {
+        showBanner('تعذر تنزيل الملف على هذا المتصفح.');
+      }
+    }
+
+    /* =========================================================================
+       8. ربط الأحداث وتهيئة التطبيق
+       ========================================================================= */
+    function bindEvents() {
+      if (el.savePlayerNameBtn) {
+        el.savePlayerNameBtn.addEventListener('click', () => {
+          sound.playClick();
+          const typed = el.playerNameInput ? el.playerNameInput.value : '';
+          const saved = persistPlayerName(typed);
+          if (el.summaryStateView && !el.summaryStateView.classList.contains('hidden')) {
+            el.summaryPlayerName.textContent = saved || 'زائر الركن';
+          }
+          if (saved) {
+            showBanner(`تم حفظ اسمك «${saved}» بنجاح!`);
+          } else {
+            showBanner('اكتب اسماً أولاً ثم اضغط «حفظ الاسم».');
+          }
+        });
+      }
+
+      if (el.playerNameInput) {
+        el.playerNameInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (el.savePlayerNameBtn) el.savePlayerNameBtn.click();
+          }
+        });
+      }
+
+      if (el.clearSavedNameBtn) {
+        el.clearSavedNameBtn.addEventListener('click', () => {
+          sound.playClick();
+          if (el.playerNameInput) el.playerNameInput.value = '';
+          persistPlayerName('');
+          showBanner('تم مسح الاسم المحفوظ.');
+        });
+      }
+
+      if (el.saveResultNowBtn) {
+        el.saveResultNowBtn.addEventListener('click', () => {
+          sound.playClick();
+          const playerName = getPlayerDisplayName();
+          const accuracy = state.questionsAnswered > 0
+            ? Math.round((state.correctAnswers / state.questionsAnswered) * 100)
+            : 0;
+          el.summaryPlayerName.textContent = playerName;
+          saveScoreToLeaderboard(playerName, state.score, accuracy, state.unlockedBadges.size);
+          renderLeaderboard();
+          showBanner(`تم حفظ نتيجة «${playerName}» (${state.score} نقطة) في لوحة المتصدرين.`);
+        });
+      }
+
+      if (el.exportJsonBtn) {
+        el.exportJsonBtn.addEventListener('click', () => {
+          sound.playClick();
+          downloadLeaderboardFile('json');
+        });
+      }
+
+      if (el.exportCsvBtn) {
+        el.exportCsvBtn.addEventListener('click', () => {
+          sound.playClick();
+          downloadLeaderboardFile('csv');
+        });
+      }
+
+      el.spinWheelBtn.addEventListener('click', spinWheel);
+      el.centerSpinBtn.addEventListener('click', spinWheel);
+      el.openCityQuestionNowBtn.addEventListener('click', () => {
+        sound.playClick();
+        if (state.isSpinning) return;
+        const targetCity = state.currentCity || CITIES[0];
+        selectCityAndLoadQuestion(targetCity);
+      });
+      el.swapQuestionBtn.addEventListener('click', () => {
+        sound.playClick();
+        if (state.isSpinning) return;
+        const targetCity = state.currentCity || CITIES[0];
+        selectCityAndLoadQuestion(targetCity);
+      });
+      el.startQuickSpinBtn.addEventListener('click', () => resetRound(true));
+      el.oneLineClueBtn.addEventListener('click', useOneLineClue);
+      el.nextQuestionBtn.addEventListener('click', handleNextStep);
+      el.playAgainBtn.addEventListener('click', () => {
+        sound.playClick();
+        resetRound(true);
+      });
+      el.restartSessionBtn.addEventListener('click', () => {
+        sound.playClick();
+        resetRound(false);
+      });
+
+      el.dismissBannerBtn.addEventListener('click', hideBanner);
+
+      el.soundToggleBtn.addEventListener('click', () => {
+        sound.enabled = !sound.enabled;
+        if (sound.enabled) {
+          sound.playClick();
+          el.soundIcon.textContent = '🔊';
+          el.soundLabel.textContent = 'الصوت مفعل';
+        } else {
+          el.soundIcon.textContent = '🔇';
+          el.soundLabel.textContent = 'الصوت مكتوم';
+        }
+      });
+
+      el.timerToggleBtn.addEventListener('click', () => {
+        sound.playClick();
+        state.timerEnabled = !state.timerEnabled;
+        el.timerModeLabel.textContent = state.timerEnabled ? '20ث' : 'متوقف';
+        el.timerDot.className = state.timerEnabled
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-300'
+          : 'w-2.5 h-2.5 rounded-full bg-blue-300';
+
+        if (state.timerEnabled && !state.answeredCurrent && state.currentQuestion) {
+          startQuestionTimer();
+        } else {
+          clearQuestionTimers();
+          el.timerBox.classList.add('hidden');
+        }
+      });
+
+      el.clearLeaderboardBtn.addEventListener('click', () => {
+        sound.playClick();
+        try {
+          localStorage.removeItem(LEADERBOARD_STORAGE_KEY);
+        } catch (_) {}
+        renderLeaderboard();
+      });
+
+      el.resetChallengeBtn.addEventListener('click', resetCurrentChallenge);
+      el.submitChallengeBtn.addEventListener('click', handleChallengeSubmit);
+
+      el.questionTypeFilterBar.querySelectorAll('.type-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sound.playClick();
+          const chosenType = btn.dataset.type || 'all';
+          state.selectedQuestionType = chosenType;
+
+          el.questionTypeFilterBar.querySelectorAll('.type-filter-btn').forEach((b) => {
+            const active = b.dataset.type === chosenType;
+            b.className = active
+              ? 'type-filter-btn px-2 py-1.5 rounded-xl text-xs font-extrabold bg-royal text-white border border-royal transition cursor-pointer'
+              : 'type-filter-btn px-2 py-1.5 rounded-xl text-xs font-extrabold bg-iceBlue text-navy border border-blue-200 hover:bg-blue-100 transition cursor-pointer';
+          });
+
+          const labels = {
+            all: '+45 سؤالاً وتحدياً',
+            mcq: 'أسئلة اختياري',
+            tf: 'صح وخطأ',
+            challenge: 'تحديات تفاعلية',
+          };
+          el.activeFilterHint.textContent = labels[chosenType] || '+45 سؤالاً وتحدياً';
+
+          // إذا كان اللاعب وسط سؤال ولم يجاوب بعد، نحمّل سؤالاً جديداً من النوع المختار للمدينة الحالية
+          if (!state.answeredCurrent && state.currentCity && !el.questionStateView.classList.contains('hidden')) {
+            selectCityAndLoadQuestion(state.currentCity);
+          }
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderWheel();
+      renderCityQuickButtons();
+      syncPlayerNameUI();
+      updateHUD();
+      renderLeaderboard();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
